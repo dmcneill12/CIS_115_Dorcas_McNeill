@@ -1,0 +1,8 @@
+#my third program that subtracts two numbers
+
+num1 = 5
+num2 = 5
+
+output = num1 - num2
+
+print("The difference in the two numbers is:",output)
