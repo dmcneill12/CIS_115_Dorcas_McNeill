@@ -1,0 +1,9 @@
+# This calculates force in newtons
+
+m = 10
+a = 9.81
+# m = kgs
+#a = meters per second squared
+f = m*a
+x = "Newtons"
+print("The force is:",f,x)
