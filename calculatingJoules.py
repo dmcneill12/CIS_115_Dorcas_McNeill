@@ -4,7 +4,6 @@ def calculate_energy(mass):
     energy = mass * c**2
     return energy
 
-
 def main():
     
     mass = float(3)
