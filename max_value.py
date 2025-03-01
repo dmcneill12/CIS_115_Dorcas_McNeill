@@ -1,12 +1,15 @@
-
-def max(x,y):
-    x= int(input("Enter the First Number: "))
-    y= int(input("Enter the Second Number: "))
-    max =x,y
-    if int(x)>int(y):
-        print(int(x))
+def max(x, y):
+    if x > y:
+        return x
     else:
-        print(int(y))
-    return max
-        
-        
+        return y
+
+def value():
+
+    num1 = int(input("Enter first number: "))
+    num2 = int(input("Enter second number: "))
+    
+    
+    result = max(num1, num2)
+    print(result)
+value()
