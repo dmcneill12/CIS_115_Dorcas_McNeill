@@ -1,3 +1,8 @@
-
 def slice_my_string(string):
-    string= input("Enter a Sring Value: ")
+   
+    return string[:4]  
+
+x = input("Enter a string: ")
+
+string = slice_my_string(x)
+print("Sliced string:", string)
