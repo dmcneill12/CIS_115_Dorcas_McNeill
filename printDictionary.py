@@ -26,6 +26,8 @@ names_and_addresses = {
 }
 
 def print_dictionary(names_and_addresses):
-    print(names_and_addresses)
-
+    for key, value in names_and_addresses.items():
+        print(f'{key}:')
+        for value in value.values():  
+            print(f'  {value}')
 print_dictionary(names_and_addresses)
