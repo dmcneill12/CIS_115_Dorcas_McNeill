@@ -1,5 +1,5 @@
-def validate_credit_card(ccNum):
-    
+def validateCreditCard(ccNum):
+    ccNum=int(input("Enter a credit card number: "))
     for char in ccNum:
         if char < '0' or char > '9':
             return False
@@ -22,10 +22,12 @@ def validate_credit_card(ccNum):
     
     return total % 10 == 0
 
-def num():
-    cc_num = input("Enter a credit card number: ")
+def ccNum():
+    ccNum = input("Enter a credit card number: ")
 
-    if validate_credit_card(cc_num):
-        print(f"The credit card number {cc_num} is valid!")
+    if validateCreditCard(ccNum):
+        print(f"The credit card number {ccNum} is valid!")
     else:
-        print(f"The credit card number {cc_num} is invalid.")
+        print("Invalid credit card entered. Please try again.")
+
+validateCreditCard(ccNum)
