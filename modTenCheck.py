@@ -1,33 +1,35 @@
 def validateCreditCard(ccNum):
-    ccNum=int(input("Enter a credit card number: "))
-    for char in ccNum:
-        if char < '0' or char > '9':
-            return False
     
-    total = 0
-    length = len(ccNum)
-
+    cardlength = { 'Visa': 16}
     
-    for i in range(length):
-        number = int(ccNum[length - 1 - i])  
+    
+    if len(card_number) not in cardlength.values():
+        print("Invalid card.")
+        return False
+    
+    
+    def luhn_algorithm(card_number):
+        total = 0
+        reverse_digits = card_number[::-1]
         
+        for i, digit in range(len(reverse_digits)):
+            n = int(digit)
+            if i % 2 == 1:  
+                n = n * 2
+                if n > 9:  
+                    n -= 9
+            total += n
         
-        if i % 2 == 1:
-            number *= 2
-            if number > 9:
-                number -= 9  
-        
-        total += number  
-    
-    
-    return total % 10 == 0
+        return total % 10 == 0
 
-def ccNum():
-    ccNum = input("Enter a credit card number: ")
-
-    if validateCreditCard(ccNum):
-        print(f"The credit card number {ccNum} is valid!")
+   
+    if luhn_algorithm(card_number):
+        print("Card is valid.")
+        return True
     else:
-        print("Invalid credit card entered. Please try again.")
+        print("Invalid Credit Card Entered. Please Try Again. ")
+        return False
 
-validateCreditCard(ccNum)
+
+card_number = input("Enter your credit card number: ")
+validateCreditCard(card_number)
