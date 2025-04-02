@@ -8,11 +8,11 @@ def validateCreditCard(ccNum):
         return False
     
     
-    def luhn_algorithm(card_number):
+    def num(card_number):
         total = 0
-        reverse_digits = card_number[::-1]
+        reverse_num = card_number[::-1]
         
-        for i, digit in range(len(reverse_digits)):
+        for i, digit in range(len(reverse_num)):
             n = int(digit)
             if i % 2 == 1:  
                 n = n * 2
@@ -23,8 +23,8 @@ def validateCreditCard(ccNum):
         return total % 10 == 0
 
    
-    if luhn_algorithm(card_number):
-        print("Card is valid.")
+    if num(card_number):
+        print(f'The Credit Card Number {card_number} is Valid')
         return True
     else:
         print("Invalid Credit Card Entered. Please Try Again. ")
