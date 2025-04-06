@@ -1,35 +1,24 @@
-def validateCreditCard(ccNum):
-    
-    cardlength = { 'Visa': 16}
-    
-    
-    if len(card_number) not in cardlength.values():
-        print("Invalid card.")
-        return False
-    
-    
-    def num(card_number):
-        total = 0
-        reverse_num = card_number[::-1]
+def validateCreditCard(ccNum): 
+    while True:
         
-        for i, digit in range(len(reverse_num)):
-            n = int(digit)
+        ccNum = ccNum.replace(" ", "")
+        t= 0
+        reverse = ccNum[::-1]  
+
+        for i in range(len(reverse)):
+            num = int(reverse[i])
             if i % 2 == 1:  
-                n = n * 2
-                if n > 9:  
-                    n -= 9
-            total += n
-        
-        return total % 10 == 0
-
-   
-    if num(card_number):
-        print(f'The Credit Card Number {card_number} is Valid')
-        return True
-    else:
-        print("Invalid Credit Card Entered. Please Try Again. ")
-        return False
-
-
-card_number = input("Enter your credit card number: ")
-validateCreditCard(card_number)
+                num *= 2
+                if num > 9:
+                    num -= 9  
+            t += num
+        done=0
+        if t % 10 == 0:  
+            print(f"The credit card number {ccNum} is valid!")
+            return done
+        else:
+            print(f'Credit Card {ccNum} is Invalid. Please Try Again.')
+            ccNum = input("Enter a credit card number: ")
+            
+ccNum = input("Enter a credit card number: ")
+validateCreditCard(ccNum)
