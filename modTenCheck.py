@@ -8,7 +8,7 @@ def validateCreditCard(ccNum):
         for i in range(len(reverse)):
             num = int(reverse[i])
             if i % 2 == 1:  
-                num *= 2
+                num= num*2
                 if num > 9:
                     num -= 9  
             t += num
