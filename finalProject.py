@@ -46,5 +46,6 @@ Product_Catalog()
 
 
 while True:
-    ID= int(input("Choose a Product ID: "))
-    if ID in products
+    ID= int(input("Choose a Product ID from the product catalog to continue: "))
+    if ID in products:
+        print('Enter quantity for product')
