@@ -8,6 +8,30 @@ products = {
     5: {"SKU": "smt_tv_100", "Price": 359.00, "Description": "TCL Smart TV.", "Qty on hand": 225}
 }
 shopping_cart={}
+
+def validateCreditCard(ccNum): 
+    while True:
+        
+        ccNum = ccNum.replace(" ", "")
+        t= 0
+        reverse = ccNum[::-1]  
+
+        for i in range(len(reverse)):
+            num = int(reverse[i])
+            if i % 2 == 1:  
+                num= num*2
+                if num > 9:
+                    num -= 9  
+            t += num
+        done=0
+        if t % 10 == 0:  
+            print(f"The credit card number {ccNum} is valid!")
+            return done
+        else:
+            print(f'Credit Card {ccNum} is Invalid. Please Try Again.')
+            ccNum = input("Enter a credit card number: ")
+            
+
 def Product_Catalog():
     print("              Product Catalog        ")
     print("ID | Product                               | Price")
