@@ -33,7 +33,7 @@ def validateCreditCard(ccNum):
             
 
 def Product_Catalog():
-    print("              Product Catalog        ")
+    print("                Product Catalog        ")
     print("ID | Product                               | Price")
     print("1  | USB Drive(128 GB)                     | $12.00")
     print("2  | Mac Book Pro(15 inch)                 | $2900.00")
@@ -48,4 +48,6 @@ Product_Catalog()
 while True:
     ID= int(input("Choose a Product ID from the product catalog to continue: "))
     if ID in products:
-        print('Enter quantity for product')
+        qty= int(input(f'Enter quantity and product {ID}: '))
+        if ID in products:
+            
