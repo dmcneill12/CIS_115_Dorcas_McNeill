@@ -46,10 +46,13 @@ Product_Catalog()
 
 
 while True:
+    false= 0
     ID= int(input("Choose a Product ID from the product catalog to continue: "))
     if ID in products:
         qty= int(input(f'Enter quantity for product {ID}: '))
-        if ID in products:
-            shopping_cart[qty]+qty
+        if ID in shopping_cart:
+            shopping_cart[ID]+=qty
         else:
-            print('Invalid Product ID. Please Try Again')
+            shopping_cart[ID]=qty
+       
+
