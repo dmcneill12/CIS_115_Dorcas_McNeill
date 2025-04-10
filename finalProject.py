@@ -46,7 +46,8 @@ Product_Catalog()
 
 
 while True:
-    false= 0
+    false= 'n'
+    
     ID= int(input("Choose a Product ID from the product catalog to continue: "))
     if ID in products:
         qty= int(input(f'Enter quantity for product {ID}: '))
@@ -54,5 +55,11 @@ while True:
             shopping_cart[ID]+=qty
         else:
             shopping_cart[ID]=qty
-       
 
+    another_product= input('Would You Like To Add Another Product? (y or n): ')
+    while another_product=='y':
+        'y'==ID
+        True
+    while another_product=='n':
+        false
+    
