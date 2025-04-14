@@ -45,21 +45,27 @@ def Product_Catalog():
 Product_Catalog()
 
 
-while True:
-    false= 'n'
-    
-    ID= int(input("Choose a Product ID from the product catalog to continue: "))
-    if ID in products:
-        qty= int(input(f'Enter quantity for product {ID}: '))
-        if ID in shopping_cart:
-            shopping_cart[ID]+=qty
-        else:
-            shopping_cart[ID]=qty
+addingID = True
+while addingID:
+    productInput = input("Choose a product ID from the product catalog to continue: ")
+    ID = int(productInput)
 
-    another_product= input('Would You Like To Add Another Product? (y or n): ')
-    while another_product=='y':
-        'y'==ID
-        True
-    while another_product=='n':
-        false
-    
+    if ID in products:
+        qtyInput = input(f"Enter quantity for product {ID}: ")
+        qty = int(qtyInput)
+        if ID in shopping_cart:
+            shopping_cart[ID] += qty
+        else:
+            shopping_cart[ID] = qty
+    else:
+        print("Invalid product ID.")
+
+    anotherProduct = input("Would you like to add another product (y or n)? ")
+    if anotherProduct == 'n':
+        checkout = input("Are you ready to check out? (y or n): ")
+        if checkout == 'y':
+            addingID = False
+
+def billingInfo():
+    Info={}
+    print('Enter your billing and shipping information.')
