@@ -26,6 +26,8 @@ def validateCreditCard(ccNum):
         done=0
         if t % 10 == 0:  
             print(f"The credit card number {ccNum} is valid!")
+            CVV=input('Please Enter Your CVV: ')
+
             return done
         else:
             print(f'Credit Card {ccNum} is Invalid. Please Try Again.')
@@ -60,6 +62,7 @@ while addingID:
     else:
         print("Invalid product ID.")
 
+
     anotherProduct = input("Would you like to add another product (y or n)? ")
     if anotherProduct == 'n':
         checkout = input("Are you ready to check out? (y or n): ")
@@ -69,3 +72,18 @@ while addingID:
 def billingInfo():
     Info={}
     print('Enter your billing and shipping information.')
+    FirstName=input('Enter your first name: ')
+    LastName=input('Enter your last name: ')
+    Address=input('Enter your address: ')
+    City=input('Enter your city: ')
+    State= input('Enter state: ')
+    Zip=input('Enter Zip Code: ')
+    Email=input('Enter email address: ')
+    Phone=input('Enter phone number: ')
+
+
+
+billingInfo()
+
+ccNum=input('Please Enter Your Credit Card Number: ')
+validateCreditCard(ccNum)
