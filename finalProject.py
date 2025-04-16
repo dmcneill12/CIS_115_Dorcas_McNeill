@@ -26,6 +26,7 @@ def validateCreditCard(ccNum):
         done=0
         if t % 10 == 0:  
             print(f"The credit card number {ccNum} is valid!")
+            exp=input('Enter the expiration date on your card: ')
             CVV=input('Please Enter Your CVV: ')
 
             return done
@@ -71,7 +72,7 @@ while addingID:
 
 def billingInfo():
     Info={}
-    print('Enter your billing and shipping information.')
+    print('Enter your billing/shipping information.')
     FirstName=input('Enter your first name: ')
     LastName=input('Enter your last name: ')
     Address=input('Enter your address: ')
@@ -87,3 +88,8 @@ billingInfo()
 
 ccNum=input('Please Enter Your Credit Card Number: ')
 validateCreditCard(ccNum)
+
+def Invoice(shopping_cart,billingInfo):
+    print(input(billingInfo))
+    print(shopping_cart)
+Invoice(shopping_cart,billingInfo)
