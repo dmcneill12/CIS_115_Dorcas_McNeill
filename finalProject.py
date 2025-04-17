@@ -50,7 +50,7 @@ Product_Catalog()
 
 addingID = True
 while addingID:
-    productInput = input("Choose a product ID from the product catalog to continue: ")
+    productInput = input("Choose A Product ID From The Product Catalog to Continue")
     ID = int(productInput)
 
     if ID in products:
