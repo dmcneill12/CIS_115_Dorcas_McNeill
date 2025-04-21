@@ -50,7 +50,7 @@ Product_Catalog()
 
 addingID = True
 while addingID:
-    productInput = input("Choose A Product ID From The Product Catalog to Continue")
+    productInput = input("Choose A Product ID From The Product Catalog to Continue: ")
     ID = int(productInput)
 
     if ID in products:
@@ -69,27 +69,39 @@ while addingID:
         checkout = input("Are you ready to check out? (y or n): ")
         if checkout == 'y':
             addingID = False
+        
+            
 
 def billingInfo():
     Info={}
     print('Enter your billing/shipping information.')
-    FirstName=input('Enter your first name: ')
-    LastName=input('Enter your last name: ')
-    Address=input('Enter your address: ')
-    City=input('Enter your city: ')
-    State= input('Enter state: ')
-    Zip=input('Enter Zip Code: ')
-    Email=input('Enter email address: ')
-    Phone=input('Enter phone number: ')
-
-
+    Info['FirstName']=input('Enter your first name: ')
+    Info['LastName']=input('Enter your last name: ')
+    Info['Address']=input('Enter your address: ')
+    Info['City']=input('Enter your city: ')
+    Info['State']= input('Enter state: ')
+    Info['Zip']=input('Enter Zip Code: ')
+    Info['Email']=input('Enter email address: ')
+    Info['Phone']=input('Enter phone number: ')
+    return Info
+Info=billingInfo()
+def Invoice(billingInfo,shopping_cart):
+    print( '---------------------------------------------------------')
+    print('Billing/Shipping Information')
+    print('---------------------------------------------------------')
+    print(Info['FirstName'], Info['LastName'])
+    print("Address")
+    
 
 billingInfo()
 
 ccNum=input('Please Enter Your Credit Card Number: ')
 validateCreditCard(ccNum)
 
-def Invoice(shopping_cart,billingInfo):
-    print(input(billingInfo))
-    print(shopping_cart)
-Invoice(shopping_cart,billingInfo)
+
+
+
+
+
+
+Invoice(billingInfo,shopping_cart)
