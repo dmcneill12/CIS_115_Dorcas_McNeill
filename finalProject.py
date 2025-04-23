@@ -83,21 +83,21 @@ def billingInfo():
     Info['Zip']=input('Enter Zip Code: ')
     Info['Email']=input('Enter email address: ')
     Info['Phone']=input('Enter phone number: ')
-    return Info
+    
 Info=billingInfo()
+
 def Invoice(billingInfo,shopping_cart):
-    print( '---------------------------------------------------------')
+    print('---------------------------------------------------------')
     print('Billing/Shipping Information')
     print('---------------------------------------------------------')
     print(Info['FirstName'], Info['LastName'])
-    print("Address")
+    print("Address: ",Info['Address'])
     
 
-billingInfo()
 
 ccNum=input('Please Enter Your Credit Card Number: ')
 validateCreditCard(ccNum)
-
+Invoice(billingInfo,shopping_cart)
 
 
 
