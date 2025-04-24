@@ -25,14 +25,14 @@ def validateCreditCard(ccNum):
             t += num
         done=0
         if t % 10 == 0:  
-            print(f"The credit card number {ccNum} is valid!")
-            exp=input('Enter the expiration date on your card: ')
+            print(f"The Credit Card Number {ccNum} is Valid!")
+            exp=input('Enter The Expiration Date on Your Card: ')
             CVV=input('Please Enter Your CVV: ')
 
             return done
         else:
             print(f'Credit Card {ccNum} is Invalid. Please Try Again.')
-            ccNum = input("Enter a credit card number: ")
+            ccNum = input("Enter A Credit Card Number: ")
             
 
 def Product_Catalog():
@@ -54,19 +54,19 @@ while addingID:
     ID = int(productInput)
 
     if ID in products:
-        qtyInput = input(f"Enter quantity for product {ID}: ")
+        qtyInput = input(f"Enter Quantity for Product {ID}: ")
         qty = int(qtyInput)
         if ID in shopping_cart:
             shopping_cart[ID] += qty
         else:
             shopping_cart[ID] = qty
     else:
-        print("Invalid product ID.")
+        print("Invalid Product ID.")
 
 
-    anotherProduct = input("Would you like to add another product (y or n)? ")
+    anotherProduct = input("Would You Like to Add Another Product (y or n)? ")
     if anotherProduct == 'n':
-        checkout = input("Are you ready to check out? (y or n): ")
+        checkout = input("Are You Ready to Check Out? (y or n): ")
         if checkout == 'y':
             addingID = False
         
@@ -74,24 +74,27 @@ while addingID:
 
 def billingInfo():
     Info={}
-    print('Enter your billing/shipping information.')
-    Info['FirstName']=input('Enter your first name: ')
-    Info['LastName']=input('Enter your last name: ')
-    Info['Address']=input('Enter your address: ')
-    Info['City']=input('Enter your city: ')
-    Info['State']= input('Enter state: ')
+    print('Enter Your Billing/Shipping Information.')
+    Info['FirstName']=input('Enter Your First Name: ')
+    Info['LastName']=input('Enter Your Last Name: ')
+    Info['Address']=input('Enter Your Address: ')
+    Info['City']=input('Enter Your City: ')
+    Info['State']= input('Enter State: ')
     Info['Zip']=input('Enter Zip Code: ')
-    Info['Email']=input('Enter email address: ')
-    Info['Phone']=input('Enter phone number: ')
+    Info['Email']=input('Enter Email Address: ')
+    Info['Phone']=input('Enter Phone Number: ')
     
 Info=billingInfo()
 
 def Invoice(billingInfo,shopping_cart):
     print('---------------------------------------------------------')
-    print('Billing/Shipping Information')
+    print('              Billing/Shipping Information               ')
     print('---------------------------------------------------------')
     print(Info['FirstName'], Info['LastName'])
-    print("Address: ",Info['Address'])
+    print("Address: ",Info['Address'], Info['City'],Info['State'],Info['Zip'])
+    print('Email: ', Info['Email'])
+    print('---------------------------------------------------------')
+    print('                Shopping Cart Information                ')
     
 
 
