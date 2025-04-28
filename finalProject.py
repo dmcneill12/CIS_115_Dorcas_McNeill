@@ -83,28 +83,40 @@ def billingInfo():
     Info['Zip']=input('Enter Zip Code: ')
     Info['Email']=input('Enter Email Address: ')
     Info['Phone']=input('Enter Phone Number: ')
+    return Info
     
 Info=billingInfo()
 
-def Invoice(billingInfo,shopping_cart):
+def Invoice(Info,shopping_cart):
     print('---------------------------------------------------------')
     print('              Billing/Shipping Information               ')
     print('---------------------------------------------------------')
-    print(Info['FirstName'], Info['LastName'])
-    print("Address: ",Info['Address'], Info['City'],Info['State'],Info['Zip'])
+    print('Name: ',Info['FirstName'], Info['LastName'])
+    print("Address: ",Info['Address'], Info['City,'],Info['State'],Info['Zip'])
     print('Email: ', Info['Email'])
     print('---------------------------------------------------------')
     print('                Shopping Cart Information                ')
+    print('----------------------------------------------------------')
+    print('SKU     Qty        Price       Description           Total')
+    Total=0
+    for ID in shopping_cart:
+        Product= products[ID]
+        Quantity= shopping_cart[ID]
+        Price= products['Price']
+
+        t= Quantity*Price
+        Total+=t
+
     
 
 
 ccNum=input('Please Enter Your Credit Card Number: ')
 validateCreditCard(ccNum)
-Invoice(billingInfo,shopping_cart)
 
 
 
 
 
 
-Invoice(billingInfo,shopping_cart)
+
+Invoice(Info,shopping_cart)
