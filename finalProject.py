@@ -97,13 +97,14 @@ def Invoice(Info, shopping_cart):
     print('Phone Number: ',Info['Phone'])
     print('---------------------------------------------------------')
     print('                Shopping Cart Information                ')
+    print('---------------------------------------------------------')
     print('*********************************************************')
     print('SKU     Qty        Price       Description          Total')
     print('*********************************************************')
     Total=0
     for ID in shopping_cart:
         Product= products[ID]
-        Quantity= shopping_cart[ID]
+        Quantity= shopping_cart[qty]
         Price= products["Price"]
         Descript=products['Description']
         
