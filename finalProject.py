@@ -87,7 +87,7 @@ def billingInfo():
     
 Info=billingInfo()
 
-def Invoice(Info, shopping_cart):
+def Invoice(Info, shopping_cart,products):
     print('---------------------------------------------------------')
     print('              Billing/Shipping Information               ')
     print('---------------------------------------------------------')
@@ -103,7 +103,7 @@ def Invoice(Info, shopping_cart):
     print('*********************************************************')
     Total=0
     for ID in shopping_cart:
-        Product= products[ID]
+        SKU=shopping_cart['SKU']
         Quantity= shopping_cart[qty]
         Price= products["Price"]
         Descript=products['Description']
@@ -112,6 +112,8 @@ def Invoice(Info, shopping_cart):
 
         LT= Quantity*Price
         Total+=LT
+        print(SKU),print(Quantity),print(Price),print(Descript),print(LT)
+
 
     
 
@@ -125,4 +127,4 @@ validateCreditCard(ccNum)
 
 
 
-Invoice(Info,shopping_cart)
+Invoice(Info,shopping_cart,products)
