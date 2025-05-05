@@ -52,16 +52,26 @@ addingID = True
 while addingID:
     productInput = input("Choose A Product ID From The Product Catalog to Continue: ")
     ID = int(productInput)
+    
 
     if ID in products:
         qtyInput = input(f"Enter Quantity for Product {ID}: ")
         qty = int(qtyInput)
-        if ID in shopping_cart:
-            shopping_cart[ID] += qty
-        else:
-            shopping_cart[ID] = qty
+        if qty<= products[ID]["Qty on hand"]:
+            if ID in shopping_cart:
+                shopping_cart[ID]+= qty
+            else:
+                shopping_cart[ID] = qty
+            products[ID]["Qty on hand"] -=qty
+        else: 
+            print('Invalid Quantity')
+            
+    
+        
     else:
         print("Invalid Product ID.")
+        
+        
 
 
     anotherProduct = input("Would You Like to Add Another Product (y or n)? ")
@@ -71,6 +81,7 @@ while addingID:
             addingID = False
         
             
+
 
 def billingInfo():
     Info={}
@@ -92,27 +103,31 @@ def Invoice(Info, shopping_cart,products):
     print('              Billing/Shipping Information               ')
     print('---------------------------------------------------------')
     print('Name: ',Info['FirstName'], Info['LastName'])
-    print("Address: ",Info['Address'], Info['City'], Info['State'], Info['Zip'])
+    print("Address: ",Info['Address'])
+    print('City: ',Info['City'])
+    print('State: ',Info['State'])
+    print('Zip/Postal Code:',Info['Zip'])
     print('Email: ', Info['Email'])
     print('Phone Number: ',Info['Phone'])
     print('---------------------------------------------------------')
     print('                Shopping Cart Information                ')
     print('---------------------------------------------------------')
     print('*********************************************************')
-    print('SKU     Qty        Price       Description          Total')
+    print('SKU         Qty        Price       Description          Total')
     print('*********************************************************')
     Total=0
     for ID in shopping_cart:
-        SKU=shopping_cart['SKU']
-        Quantity= shopping_cart[qty]
-        Price= products["Price"]
-        Descript=products['Description']
+        item=products[ID]
+    
+        Quantity= shopping_cart[ID]
+        Price= item["Price"]
         
-                         
-
         LT= Quantity*Price
         Total+=LT
-        print(SKU),print(Quantity),print(Price),print(Descript),print(LT)
+        print(item['SKU'],"     ",qty,"  $",Price,"    ",item["Description"],"      ",LT)
+    print('**************************************************************')
+    print('Cart Total')
+
 
 
     
