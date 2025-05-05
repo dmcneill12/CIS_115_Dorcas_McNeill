@@ -1,11 +1,11 @@
 #ACME Corp LLC
 
 products = {
-    1: {"SKU": "usb_k981", "Price": 12.00, "Description": "USB 128 GB drive.", "Qty on hand": 1000},
-    2: {"SKU": "mbpro_490", "Price": 2900.00, "Description": "Mac Book Pro 15 inch.", "Qty on hand": 45},
+    1: {"SKU": "usb_k981", "Price": 12.00, "Description": "USB 128 GB drive", "Qty on hand": 1000},
+    2: {"SKU": "mbpro_490", "Price": 2900.00, "Description": "Mac Book Pro 15 inch", "Qty on hand": 45},
     3: {"SKU": "chip_1010", "Price": 48.00, "Description": "Arduino microprocessor", "Qty on hand": 325},
-    4: {"SKU": "cam_78", "Price": 156.00, "Description": "Ring Camera. Model 78.", "Qty on hand": 98},
-    5: {"SKU": "smt_tv_100", "Price": 359.00, "Description": "TCL Smart TV.", "Qty on hand": 225}
+    4: {"SKU": "cam_78", "Price": 156.00, "Description": "Ring Camera. Model 78", "Qty on hand": 98},
+    5: {"SKU": "smt_tv_100", "Price": 359.00, "Description": "TCL Smart TV", "Qty on hand": 225}
 }
 shopping_cart={}
 
@@ -102,19 +102,19 @@ def Invoice(Info, shopping_cart,products):
     print('---------------------------------------------------------')
     print('              Billing/Shipping Information               ')
     print('---------------------------------------------------------')
-    print('Name: ',Info['FirstName'], Info['LastName'])
-    print("Address: ",Info['Address'])
-    print('City: ',Info['City'])
-    print('State: ',Info['State'])
+    print('Name:',Info['FirstName'], Info['LastName'])
+    print("Address:",Info['Address'])
+    print('City:',Info['City'])
+    print('State:',Info['State'])
     print('Zip/Postal Code:',Info['Zip'])
-    print('Email: ', Info['Email'])
-    print('Phone Number: ',Info['Phone'])
+    print('Email:', Info['Email'])
+    print('Phone Number:',Info['Phone'])
     print('---------------------------------------------------------')
     print('                Shopping Cart Information                ')
     print('---------------------------------------------------------')
-    print('*********************************************************')
-    print('SKU         Qty        Price       Description          Total')
-    print('*********************************************************')
+    print('*********************************************************************')
+    print('SKU         Qty        Price       Description           Total')
+    print('*********************************************************************')
     Total=0
     for ID in shopping_cart:
         item=products[ID]
@@ -124,9 +124,12 @@ def Invoice(Info, shopping_cart,products):
         
         LT= Quantity*Price
         Total+=LT
-        print(item['SKU'],"     ",qty,"  $",Price,"    ",item["Description"],"      ",LT)
-    print('**************************************************************')
-    print('Cart Total')
+        print(item['SKU']," ",Quantity," ",Price,"     ",item["Description"]," ","$",LT)
+        cartTotal=LT+LT
+    
+        
+    print('*********************************************************************')
+    print('Cart Total:',"$",cartTotal)
 
 
 
