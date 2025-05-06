@@ -124,8 +124,8 @@ def Invoice(Info, shopping_cart,products):
         
         LT= Quantity*Price
         Total+=LT
-        print(item['SKU']," ",Quantity," ",Price,"     ",item["Description"]," ","$",LT)
-        cartTotal=LT+LT
+        print(item['SKU'], '\t', Quantity, '\t', Price, '\t', item["Description"], '\t',"$", LT)
+        cartTotal=Total+LT
     
         
     print('*********************************************************************')
@@ -134,15 +134,3 @@ def Invoice(Info, shopping_cart,products):
 
 
     
-
-
-ccNum=input('Please Enter Your Credit Card Number: ')
-validateCreditCard(ccNum)
-
-
-
-
-
-
-
-Invoice(Info,shopping_cart,products)
