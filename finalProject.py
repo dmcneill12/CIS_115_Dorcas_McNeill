@@ -113,7 +113,7 @@ def Invoice(Info, shopping_cart,products):
     print('                Shopping Cart Information                ')
     print('---------------------------------------------------------')
     print('*********************************************************************')
-    print('SKU         Qty        Price       Description           Total')
+    print('SKU           Qty        Price       Description          Total')
     print('*********************************************************************')
     Total=0
     for ID in shopping_cart:
@@ -123,14 +123,19 @@ def Invoice(Info, shopping_cart,products):
         Price= item["Price"]
         
         LT= Quantity*Price
-        Total+=LT
-        print(item['SKU'], '\t', Quantity, '\t', Price, '\t', item["Description"], '\t',"$", LT)
-        cartTotal=Total+LT
+        
+        print(item['SKU'], '\t', Quantity, '\t', Price, '\t',item["Description"],'\t',"$", LT)
+        Total=Total+LT
     
         
     print('*********************************************************************')
-    print('Cart Total:',"$",cartTotal)
+    print('Cart Total:',"$",Total)
 
 
 
     
+    
+    
+ccNum=input('Please Enter Your Credit Card Number: ')
+validateCreditCard(ccNum)
+Invoice(Info,shopping_cart,products)
