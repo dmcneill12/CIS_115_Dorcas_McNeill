@@ -123,8 +123,10 @@ def Invoice(Info, shopping_cart,products):
         Price= item["Price"]
         
         LT= Quantity*Price
+         
+        print(item['SKU'], '\t', Quantity, '\t', '$',Price, '\t',item["Description"],'\t',"$", LT)
+
         
-        print(item['SKU'], '\t', Quantity, '\t', Price, '\t',item["Description"],'\t',"$", LT)
         Total=Total+LT
     
         
